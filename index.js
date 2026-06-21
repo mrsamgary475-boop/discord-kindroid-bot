@@ -43,6 +43,8 @@ client.on('messageCreate', async (message) => {
       });
       
       console.log("Kindroid status:", response.status);
+      const text = await response.text();
+      console.log("Kindroid raw response:", text);
     }
     
     const data = await response.json();
