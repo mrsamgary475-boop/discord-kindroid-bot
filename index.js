@@ -17,9 +17,13 @@ client.on('messageCreate', async (message) => {
   if (message.author.bot) return;
   
   try {
-    const response = await fetch("https://kindroid.app/api/v2/share/T0zeeKVI83b/message", {
+    const response = await fetch("https://kindroid.app/api/v2/share/SKADO/message", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "accept": "application/json",
+        "User-Agent": "Mozilla/5.0"
+      },
       body: JSON.stringify({ message: message.content })
     });
     
@@ -36,3 +40,4 @@ client.on('messageCreate', async (message) => {
 });
 
 client.login(process.env.TOKEN);
+
