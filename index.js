@@ -17,7 +17,8 @@ client.on('messageCreate', async (message) => {
   if (message.author.bot) return;
   
   try {
-    const response = await fetch("https://kindroid.app/api/v2/share/SKADO/message", {
+    // Try primary endpoint first
+    let response = await fetch("https://kindroid.app/api/v2/share/SKADO/message", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -26,6 +27,19 @@ client.on('messageCreate', async (message) => {
       },
       body: JSON.stringify({ message: message.content })
     });
+    
+    // If primary fails, try fallback endpoint
+    if (!response.ok) {
+      response = await fetch("https://kindroid.app/api/v2/share/T0zeeKVI83b/message", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "accept": "application/json",
+          "User-Agent": "Mozilla/5.0"
+        },
+        body: JSON.stringify({ message: message.content })
+      });
+    }
     
     const data = await response.json();
     if (data.reply) {
