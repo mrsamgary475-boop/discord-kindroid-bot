@@ -28,6 +28,8 @@ client.on('messageCreate', async (message) => {
       body: JSON.stringify({ message: message.content })
     });
     
+    console.log("Kindroid status:", response.status);
+    
     // If primary fails, try fallback endpoint
     if (!response.ok) {
       response = await fetch("https://kindroid.app/api/v2/share/T0zeeKVI83b/message", {
@@ -39,6 +41,8 @@ client.on('messageCreate', async (message) => {
         },
         body: JSON.stringify({ message: message.content })
       });
+      
+      console.log("Kindroid status:", response.status);
     }
     
     const data = await response.json();
